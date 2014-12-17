@@ -29,6 +29,10 @@ The release commit and tag are pushed to GitHub repository.
 
 Uploaded artifacts are published (accepted) in Bintray and become available for others in Bintray and jcenter (if previously linked).
 
+## Trigger the release process
+
+To trigger the release process just put somewhere into the commit message magic command `[#DO_RELEASE]`. It doesn't have to be in the first line.
+
 ## New project configuration
 
 For testing purposes there was created [releasing-sandbox](https://github.com/4finance/releasing-sandbox) project which can be freely modified and published to test new ideas which require CI server to run. Pay attention that all projects by default use the latest available version of `micro-common-release`, so it is safer to test risky changes with SNAPSHOT versions.
