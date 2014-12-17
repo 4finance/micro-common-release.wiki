@@ -19,17 +19,122 @@ The implementation internally uses [Axion release plugin](https://github.com/all
 
 ### 2a. Upload artifacts to Bintray - `finalizeRelease` task
 
+The built artifacts are uploaded to the artifacts repository. Currently only Bintray is supported.
+
 ### 2b. Push changes back to Github - `finalizeRelase` task
+
+The release commit and tag are pushed to GitHub repository.
 
 ### 3. Publish artifacts previously uploaded to Bintray - `publishUploadedArtifacts` task
 
+Uploaded artifacts are published (accepted) in Bintray and become available for others in Bintray and jcenter (if previously linked).
+
 ## New project configuration
 
-TODO
+For testing purposes there was created [releasing-sandbox](https://github.com/4finance/releasing-sandbox) project which can freely modified and published to test new ideas which require CI server to run. Pay attention that all project by default uses the latest available version of `micro-common-release`, so it is safer to test risky changes with SNAPSHOT versions.
+
+### Elements to configure
+
+1. Add buildscript dependency to `com.ofg:micro-common-release`.
+2. Add buildscript dependency to Gradle configuration files available in the package.
+3. Apply and configurure Axion plugin (`scmVersion` configuration closure).
+4. Apply `publish.gradle` and `release.gradle`.
+5. (Optional) Override default bintray task configuration (e.g. repo name).
+6. (Optional) Override default publishUploadedArtifacts configuration.
+7. Update Travis configuration (`.travis.yml`).
+
+Note. By default `4financeBot` is used to commit (and push) changes. It's group `Bots` has to have write access to given repository.
+
+### Sample `build.gradle` configuration
+
+```
+buildscript {
+    repositories {
+        mavenLocal()
+        jcenter()
+        maven { url "http://dl.bintray.com/4finance/micro" }    //TODO: Remove when available in jcenter
+    }
+    dependencies {
+        classpath "com.ofg:micro-common-release:+"
+    }
+    dependencies {
+        ant.unjar src: configurations.classpath.find { it.name.startsWith("micro-common-release") }, dest: 'build/release'
+    }
+}
+
+apply plugin: 'pl.allegro.tech.build.axion-release'
+
+scmVersion {
+    tag {
+        prefix = 'gsand'
+    }
+    createReleaseCommit = true
+    releaseCommitMessage { version, position -> "release version: ${version}\n\n[ci skip]" }
+}
+
+project.group = 'com.ofg'
+project.version = scmVersion.version
+
+
+apply plugin: 'groovy'
+apply from: 'build/release/gradle/publish.gradle'
+apply from: 'build/release/gradle/release.gradle'
+
+bintray {
+    pkg {
+        repo = 'sandbox'
+    }
+}
+
+publishUploadedArtifacts {
+    requestBody = [discard: 'false']
+}
+```
+
+### Sample `.travis.yml` configuration
+
+```
+install:
+- true
+
+script:
+- set -e
+- ./gradlew check --info --stacktrace --continue -Pcoverage -Pcompatibility
+- source build/release/gradle/setGitVariables.sh
+- ./gradlew release -Prelease.disableRemoteCheck -Prelease.localOnly --info --stacktrace
+- ./gradlew finalizeRelease publishUploadedArtifacts -PbintrayUser=${BINTRAY_USER} -PbintrayKey=${BINTRAY_API_KEY} --info --stacktrace
+
+after_success:
+- ./gradlew jacocoTestReport coveralls -Pcoverage
+
+
+language: groovy
+
+jdk:
+- oraclejdk8
+
+matrix:
+  include:
+    # Release not skipped only in Java 7 build
+    - jdk: oraclejdk7
+      env: SKIP_RELEASE=false
+
+env:
+  global:
+  - TERM=dumb
+  - SKIP_RELEASE=true
+  - secure: <<encrypted GH_TOKEN>>
+  - secure: <<encrypted BINTRAY_USER>>
+  - secure: <<encrypted BINTRAY_API_KEY>>
+```
 
 ## Manual release
 
 TODO
+
+## Limitations
+
+1. Currently only Travis is supported. Although it should be easy to add support for other CI servers.
 
 ## Acknowledge
 
