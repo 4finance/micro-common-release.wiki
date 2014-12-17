@@ -43,7 +43,7 @@ For testing purposes there was created [releasing-sandbox](https://github.com/4f
 6. (Optional) Override default publishUploadedArtifacts configuration.
 7. Update Travis configuration (`.travis.yml`).
 
-Note. By default `4financeBot` is used to commit (and push) changes. It's group `Bots` has to have write access to given repository.
+**Note**. By default `4financeBot` is used to commit (and push) changes. It's group `Bots` has to have write access to given repository.
 
 ### Sample `build.gradle` configuration
 
@@ -65,9 +65,6 @@ buildscript {
 apply plugin: 'pl.allegro.tech.build.axion-release'
 
 scmVersion {
-    tag {
-        prefix = 'gsand'
-    }
     createReleaseCommit = true
     releaseCommitMessage { version, position -> "release version: ${version}\n\n[ci skip]" }
 }
@@ -82,12 +79,8 @@ apply from: 'build/release/gradle/release.gradle'
 
 bintray {
     pkg {
-        repo = 'sandbox'
+        repo = 'fancy-new-one'
     }
-}
-
-publishUploadedArtifacts {
-    requestBody = [discard: 'false']
 }
 ```
 
