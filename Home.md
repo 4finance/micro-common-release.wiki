@@ -2,7 +2,7 @@
 
 ## Introduction
 
-`micro-common-release` is a set of release related Gradle build scripts which simplify the process of releasing the new version of a project. The key idea was to allow releasing project automatically from CI server (Travis is officially supported), but when needed the mechanism can be used to release the new version manually from the workstation.
+`micro-common-release` is a set of release related Gradle build scripts which simplify the process of releasing the new version of a project. The key idea was to allow releasing project automatically from CI server (Travis is officially supported), but when needed the mechanism can be also used to release the new version manually from the workstation.
 
 ## Getting started
 
