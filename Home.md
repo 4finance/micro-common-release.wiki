@@ -60,9 +60,7 @@ Sensitive variables (like GH_TOKEN or BINTRAY_API_KEY) have to be encrypted befo
 ```
 buildscript {
     repositories {
-        mavenLocal()
         jcenter()
-        maven { url "http://dl.bintray.com/4finance/micro" }    //TODO: Remove when available in jcenter
     }
     dependencies {
         classpath "com.ofg:micro-common-release:+"
