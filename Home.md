@@ -49,6 +49,12 @@ For testing purposes there was created [releasing-sandbox](https://github.com/4f
 
 **Note**. By default `4financeBot` is used to commit (and push) changes. It's group `Bots` has to have write access to given repository.
 
+### Encrypting variables in Travis configuration
+
+Sensitive variables (like GH_TOKEN or BINTRAY_API_KEY) have to be encrypted before putting into `.travis.yml`. Travis provides open source command line tool to achieve that. See [Travis documentation](http://docs.travis-ci.com/user/environment-variables/) (the last paragraph) for more details.
+
+**Note**. Variables are encrypted in the project context. Therefor they will not worked when copied from the another project.
+
 ### Sample `build.gradle` configuration
 
 ```
