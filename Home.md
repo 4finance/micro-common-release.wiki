@@ -31,7 +31,7 @@ Uploaded artifacts are published (accepted) in Bintray and become available for 
 
 ## New project configuration
 
-For testing purposes there was created [releasing-sandbox](https://github.com/4finance/releasing-sandbox) project which can freely modified and published to test new ideas which require CI server to run. Pay attention that all project by default uses the latest available version of `micro-common-release`, so it is safer to test risky changes with SNAPSHOT versions.
+For testing purposes there was created [releasing-sandbox](https://github.com/4finance/releasing-sandbox) project which can be freely modified and published to test new ideas which require CI server to run. Pay attention that all projects by default use the latest available version of `micro-common-release`, so it is safer to test risky changes with SNAPSHOT versions.
 
 ### Elements to configure
 
