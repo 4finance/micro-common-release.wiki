@@ -131,7 +131,18 @@ env:
 
 ## Manual release
 
-TODO
+To perform manual release `-PlocalRelease` flag has to be used. It disables using CI specific variables and configuration. The process can be performed in a few separate steps.
+
+Sample commands:
+
+1. `./gradlew release -Prelease.localOnly -PlocalRelease`
+2. `./gradlew finalizeRelease -PlocalRelease`
+3. `./gradlew publishUploadedArtifacts -PlocalRelease`
+
+**Note**. In case of problems with password projected SSH key in step 2 it could be done manually with:
+
+1. `./gradlew bintrayUpload -PlocalRelease`
+2. `git push --follow-tags`
 
 ## Limitations
 
