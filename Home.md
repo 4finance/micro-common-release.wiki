@@ -70,25 +70,21 @@ buildscript {
     }
 }
 
-apply plugin: 'pl.allegro.tech.build.axion-release'
+apply from: "${rootProject.buildDir}/release/gradle/version.gradle"
 
 scmVersion {
-    createReleaseCommit = true
-    releaseCommitMessage { version, position -> "release version: ${version}\n\n[ci skip]" }
+    tag { prefix='custom-tag-prefix-if-wanted' }
 }
 
 project.group = 'com.ofg'
 project.version = scmVersion.version
 
-
-apply plugin: 'groovy'
-apply from: 'build/release/gradle/publish.gradle'
-apply from: 'build/release/gradle/release.gradle'
+apply plugin: 'groovy'    //or 'java'
+apply from: "${rootProject.buildDir}/release/gradle/publish.gradle"
+apply from: "${rootProject.buildDir}/release/gradle/release.gradle"
 
 bintray {
-    pkg {
-        repo = 'fancy-new-one'
-    }
+    pkg { repo = 'fancy-new-one' }
 }
 ```
 
