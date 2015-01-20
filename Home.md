@@ -135,7 +135,7 @@ Sample commands:
 2. `./gradlew finalizeRelease -PlocalRelease`
 3. `./gradlew publishUploadedArtifacts -PlocalRelease`
 
-**Note**. In case of problems with password projected SSH key in step 2 it could be done manually with:
+**Note**. In case of problems with password protected SSH key in step 2 it could be done manually with:
 
 1. `./gradlew bintrayUpload -PlocalRelease`
 2. `git push --follow-tags`
