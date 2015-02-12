@@ -41,7 +41,7 @@ For testing purposes there was created [releasing-sandbox](https://github.com/4f
 
 1. Add buildscript dependency to `com.ofg:micro-common-release`.
 2. Add buildscript dependency to Gradle configuration files available in the package.
-3. Apply and configure Axion plugin (`scmVersion` configuration closure).
+3. Apply `version.gradle` and configure Axion plugin (`scmVersion` configuration closure).
 4. Apply `publish.gradle` and `release.gradle`.
 5. (Optional) Override default bintray task configuration (e.g. repo name).
 6. (Optional) Override default publishUploadedArtifacts configuration.
