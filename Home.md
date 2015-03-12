@@ -31,7 +31,11 @@ Uploaded artifacts are published (accepted) in Bintray and become available for 
 
 ## Trigger the release process
 
-To trigger the release process just put somewhere into the commit message magic command `[#DO_RELEASE]`. It doesn't have to be in the first line.
+To trigger the release process just put somewhere into the commit message magic command `[#DO_RELEASE]`. It doesn't have to be in the first line, e.g.
+
+```
+git commit -m "Trigger release" -m "[#DO_RELEASE]" --allow-empty
+```
 
 ## New project configuration
 
