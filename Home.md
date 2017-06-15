@@ -57,7 +57,7 @@ For testing purposes there was created [releasing-sandbox](https://github.com/4f
 
 ### Encrypting variables in Travis configuration
 
-Sensitive variables (like GH_TOKEN or BINTRAY_API_KEY) have to be encrypted before putting into `.travis.yml`. Travis provides open source command line tool to achieve that. See [Travis documentation](http://docs.travis-ci.com/user/environment-variables/) (the last paragraph) for more details.
+Sensitive variables (such as GH_TOKEN or BINTRAY_API_KEY) have to be encrypted before putting into `.travis.yml`. Travis provides open source command line tool to achieve that. See [Travis documentation](http://docs.travis-ci.com/user/environment-variables/) (the last paragraph) for more details.
 
 **Note**. Variables are encrypted in the project context. Therefor they will not work when copied from the another project.
 
